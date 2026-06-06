@@ -1,0 +1,47 @@
+{
+  "repo": "https://gitcode.com/xxx/test.git",
+  "commit": "main",
+  "build_cmd": "zig cc -target aarch64-linux-musl main.c -o main",
+  "compile_timeout": 60,
+  "binary": "main",
+  "board": "rpi@10.0.0.22",
+  "remote_dir": "/tmp/oj_run",
+  "run_cmd": "./main",
+  "timeout": 600,
+  "logs_dir": "logs",
+  "compare": "exact",
+  "upload_files": [
+    {
+      "local": "data",
+      "remote": "data"
+    }
+  ],
+  "testcases": [
+    {
+      "name": "sample",
+      "input_file": "tests/input.txt",
+      "expected_stdout_file": "tests/output.txt",
+      "expected_exit_code": 0,
+      "timeout": 5
+    },
+    {
+      "name": "inline",
+      "stdin": "hello\n",
+      "expected_stdout": "hello from raspberry pi\n"
+    }
+  ],
+  "debug": {
+    "gdbserver_port": 2345,
+    "gdb": "gdb-multiarch"
+  },
+  "tasks": [
+    {
+      "name": "hello",
+      "repo": "https://gitcode.com/xxx/test.git",
+      "commit": "main",
+      "build_cmd": "zig cc -target aarch64-linux-musl main.c -o main",
+      "binary": "main",
+      "run_cmd": "./main"
+    }
+  ]
+}
